@@ -1,0 +1,121 @@
+[gd_scene load_steps=15 format=3 uid="uid://c51cdxxv5vku1"]
+
+[ext_resource type="Texture2D" uid="uid://chotgmeusf2pe" path="res://assets/menu_bg/frame_00_delay-0.25s.png" id="1_qbfqv"]
+[ext_resource type="Texture2D" uid="uid://b81nsfcrske6y" path="res://assets/menu_bg/frame_01_delay-0.25s.png" id="2_x5q3x"]
+[ext_resource type="Texture2D" uid="uid://b1b74crfjc6k" path="res://assets/menu_bg/frame_10_delay-0.25s.png" id="3_nmdnh"]
+[ext_resource type="Texture2D" uid="uid://bgj1juskaaru6" path="res://assets/menu_bg/frame_02_delay-0.25s.png" id="4_83ncp"]
+[ext_resource type="Texture2D" uid="uid://djxjudf7nac1r" path="res://assets/menu_bg/frame_03_delay-0.25s.png" id="5_sxold"]
+[ext_resource type="Texture2D" uid="uid://b3fvb3qnqnplf" path="res://assets/menu_bg/frame_04_delay-0.25s.png" id="6_olp7g"]
+[ext_resource type="Texture2D" uid="uid://b5ocg7vxnpkg" path="res://assets/menu_bg/frame_05_delay-0.25s.png" id="7_agqj7"]
+[ext_resource type="Texture2D" uid="uid://76ksw7mk4a8g" path="res://assets/menu_bg/frame_06_delay-0.25s.png" id="8_f3h2w"]
+[ext_resource type="Texture2D" uid="uid://dhhe4vnffpiqt" path="res://assets/menu_bg/frame_07_delay-0.25s.png" id="9_e4uir"]
+[ext_resource type="Texture2D" uid="uid://vur4utihqm6q" path="res://assets/menu_bg/frame_08_delay-0.25s.png" id="10_g801i"]
+[ext_resource type="Texture2D" uid="uid://dy28j1t3c2pax" path="res://assets/menu_bg/frame_09_delay-0.25s.png" id="11_4t8yx"]
+[ext_resource type="FontFile" uid="uid://dbjl1e6kdxpl6" path="res://assets/fonts/PixelOperator8.ttf" id="12_5hxgf"]
+[ext_resource type="Script" uid="uid://cd2k6myqra20d" path="res://scripts/back_button_credits.gd" id="13_x5q3x"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_8t73l"]
+frames = 11
+speed_scale = 3.0
+frame_0/texture = ExtResource("1_qbfqv")
+frame_1/texture = ExtResource("2_x5q3x")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_83ncp")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("5_sxold")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("6_olp7g")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("7_agqj7")
+frame_5/duration = 1.0
+frame_6/texture = ExtResource("8_f3h2w")
+frame_6/duration = 1.0
+frame_7/texture = ExtResource("9_e4uir")
+frame_7/duration = 1.0
+frame_8/texture = ExtResource("10_g801i")
+frame_8/duration = 1.0
+frame_9/texture = ExtResource("11_4t8yx")
+frame_9/duration = 1.0
+frame_10/texture = ExtResource("3_nmdnh")
+frame_10/duration = 1.0
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_8t73l")
+
+[node name="Label" type="Label" parent="."]
+top_level = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = -214.0
+offset_right = 363.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_5hxgf")
+theme_override_font_sizes/font_size = 40
+text = "Creators:
+Dreen Andrei B. Narra
+Hans Gintacutan
+Wilfredo Ducay
+Louie Pradilla
+Wilfredo Ducay
+Calvin Ricaplaza
+Mhyco Aytona"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsPanel" type="Panel" parent="Label"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -466.0
+offset_top = -186.5
+offset_right = 458.0
+offset_bottom = 201.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="Label/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -654.0
+offset_top = -313.0
+offset_right = -554.0
+offset_bottom = -275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_5hxgf")
+theme_override_font_sizes/font_size = 19
+text = "Back"
+script = ExtResource("13_x5q3x")
+
+[connection signal="pressed" from="Label/OptionsPanel/BackButton" to="Label/OptionsPanel/BackButton" method="_on_pressed"]

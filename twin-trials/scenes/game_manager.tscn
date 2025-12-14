@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dm06ixk2mbx8"]
+
+[ext_resource type="Script" uid="uid://dsdyx37iawbbh" path="res://scripts/game_manager.gd" id="1_glms7"]
+[ext_resource type="PackedScene" uid="uid://7056auq6ve8t" path="res://score_label.tscn" id="2_udu3i"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_glms7")
+
+[node name="ScoreLabel" parent="." instance=ExtResource("2_udu3i")]
